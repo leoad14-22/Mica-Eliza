@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bom Dia, Micaelli e Eliza! 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/3b161c540c.js" crossorigin="anonymous"></script>
+    <style>
+        /* Reset e Estilos Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+            transition: background 1s ease;
+        }
+
+        /* Animação de Fundo */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Modo Noite */
+        body.night {
+            background: linear-gradient(45deg, #2c3e50 0%, #34495e 50%, #34495e 100%);
+            background-size: 400% 400%;
+            color: #ecf0f1;
+        }
+
+        body.night .message h1 {
+            color: #ecf0f1;
+            text-shadow: 0 0 10px #3498db;
+        }
+
+        body.night .love-text {
+            color: #e74c3c;
+        }
+
+        body.night .countdown-container {
+            background: rgba(52, 73, 94, 0.7);
+            border: 2px solid #3498db;
+        }
+
+        /* Container Principal */
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1.5s ease-out;
+            z-index: 10;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mensagem Principal */
+        .message h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: bounceIn 2s ease-out;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .message h1:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px #ff9a9e;
+        }
+
+        .names {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        /* Texto "Eu te amo" */
+        .love-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #e74c3c;
+            margin: 20px 0;
+            animation: typewriter 3s steps(20) infinite, blink 1s infinite;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid #e74c3c;
+        }
+
+        @keyframes typewriter {
+            0% { width: 0; }
+            50% { width: 100%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #e74c3c; }
+        }
+
+        /* Poema Opcional */
+        .poem {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            margin: 30px 0;
+            opacity: 0;
+            animation: fadeIn 2s ease-in 1s forwards;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Contador Regressivo */
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff6b6b;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .countdown-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e74c3c;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 10px;
+            min-width: 70px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #2c3e50;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .work-progress {
+            margin-top: 15px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        body.night .progress-bar {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+        }
+
+        /* Botões */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .toggle-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .toggle-btn:hover {
+            background: #e55a5a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .toggle-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Partículas de Corações */
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sun {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: #FFD700;
+            animation: rotateSun 20s linear infinite;
+        }
+
+        @keyframes rotateSun {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .message h1 {
+                font-size: 2.5rem;
+            }
+            .love-text {
+                font-size: 3rem;
+            }
+            .poem {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            .countdown-value {
+                font-size: 1.5rem;
+                min-width: 50px;
+            }
+            .sun {
+                top: 15px;
+                right: 15px;
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .message h1 {
+                font-size: 2rem;
+            }
+            .love-text {
+                font-size: 2.2rem;
+            }
+            .countdown {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .countdown-item {
+                width: calc(50% - 10px);
+            }
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            .toggle-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sun">☀️</div>
+    
+    <div class="container">
+        <div class="message">
+            <h1>Bom dia, <span class="names">Micaelli e Eliza</span>! 💕</h1>
+            <div class="love-text">Eu te amo</div>
+        </div>
+        
+        <div class="poem">
+            Que o sol da manhã ilumine seus corações,<br>
+            Com abraços quentes e sorrisos eternos.<br>
+            Vocês são minha luz, meu amor infinito. 🌅❤️
+        </div>
+        
+        <div class="countdown-container">
+            <div class="countdown-title">Tempo restante do seu dia:</div>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+            <div class="work-progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="toggle-btn" onclick="toggleMode()">
+                <i class="fas fa-moon"></i> Modo Noite
+            </button>
+            <button class="toggle-btn" onclick="playAudio()">
+                <i class="fas fa-music"></i> Tocar Música
+            </button>
+        </div>
+    </div>
+
+    <div class="footer">
+        Feito com ❤️ para Micaelli e Eliza
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/01/20/audio_1d5c270fa2.mp3?filename=relaxing-music-box-121945.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Configuração do horário comercial (08:30 às 17:00)
+        const WORK_START_HOUR = 8;
+        const WORK_START_MINUTE = 30;
+        const WORK_END_HOUR = 17;
+        const WORK_END_MINUTE = 0;
+        const TOTAL_WORK_MINUTES = (WORK_END_HOUR * 60 + WORK_END_MINUTE) - (WORK_START_HOUR * 60 + WORK_START_MINUTE);
+        
+        // Elementos DOM
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const progressBar = document.getElementById('progress-bar');
+        const audio = document.getElementById('bg-music');
+        let isPlaying = false;
+        
+        // Gerador de Partículas de Corações
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.innerHTML = '💖';
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+        }
+
+        // Criar partículas a cada 500ms
+        setInterval(createParticle, 500);
+
+        // Efeito Hover nos Nomes
+        const greeting = document.querySelector('h1');
+        greeting.addEventListener('mouseenter', () => {
+            greeting.style.transform = 'scale(1.1)';
+            // Adicionar corações extras no hover
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createParticle(), i * 200);
+            }
+        });
+
+        greeting.addEventListener('mouseleave', () => {
+            greeting.style.transform = 'scale(1)';
+        });
+
+        // Atualizar contador regressivo
+        function updateCountdown() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            const currentSecond = now.getSeconds();
+            const currentTotalMinutes = currentHour * 60 + currentMinute;
+            
+            // Verificar se está dentro do horário comercial
+            if (currentTotalMinutes >= (WORK_START_HOUR * 60 + WORK_START_MINUTE) && 
+                currentTotalMinutes < (WORK_END_HOUR * 60 + WORK_END_MINUTE)) {
+                
+                // Calcular tempo restante
+                const remainingTotalMinutes = (WORK_END_HOUR * 60 + WORK_END_MINUTE) - currentTotalMinutes;
+                const hours = Math.floor(remainingTotalMinutes / 60);
+                const minutes = remainingTotalMinutes % 60;
+                const seconds = 60 - currentSecond;
+                
+                // Atualizar display
+                hoursElement.textContent = hours.toString().padStart(2, '0');
+                minutesElement.textContent = minutes.toString().padStart(2, '0');
+                secondsElement.textContent = seconds.toString().padStart(2, '0');
+                
+                // Atualizar barra de progresso
+                const elapsedMinutes = currentTotalMinutes - (WORK_START_HOUR * 60 + WORK_START_MINUTE);
+                const progressPercentage = (elapsedMinutes / TOTAL_WORK_MINUTES) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+                
+            } else {
+                // Fora do horário comercial
+                hoursElement.textContent = '00';
+                minutesElement.textContent = '00';
+                secondsElement.textContent = '00';
+                
+                if (currentTotalMinutes < (WORK_START_HOUR * 60 + WORK_START_MINUTE)) {
+                    progressBar.style.width = '0%';
+                } else {
+                    progressBar.style.width = '100%';
+                }
+            }
+        }
+        
+        // Iniciar o contador
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Toggle Modo Dia/Noite
+        function toggleMode() {
+            document.body.classList.toggle('night');
+            const btn = event.target.closest('.toggle-btn');
+            if (document.body.classList.contains('night')) {
+                btn.innerHTML = '<i class="fas fa-sun"></i> Modo Dia';
+            } else {
+                btn.innerHTML = '<i class="fas fa-moon"></i> Modo Noite';
+            }
+        }
+        
+        // Tocar música de fundo
+        function playAudio() {
+            if (isPlaying) {
+                audio.pause();
+                event.target.closest('.toggle-btn').innerHTML = '<i class="fas fa-music"></i> Tocar Música';
+            } else {
+                audio.play();
+                event.target.closest('.toggle-btn').innerHTML = '<i class="fas fa-pause"></i> Pausar Música';
+            }
+            isPlaying = !isPlaying;
+        }
+        
+        // Iniciar animações
+        window.addEventListener('load', () => {
+            document.querySelector('.poem').style.opacity = '1';
+            
+            // Adicionar algumas partículas iniciais
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createParticle(), i * 300);
+            }
+        });
+    </script>
+</body>
+</html>
